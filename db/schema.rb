@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_12_16_111905) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_05_091500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -236,6 +236,13 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_16_111905) do
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.index ["user_id"], name: "index_rayons_on_user_id"
+  end
+
+  create_table "site_settings", force: :cascade do |t|
+    t.boolean "paused", default: false, null: false
+    t.text "message", default: "Les Jardins d'Alice font une pause. À très bientôt."
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|

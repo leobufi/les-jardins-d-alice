@@ -23,6 +23,8 @@
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
   justify-content: space-around;
   padding: 2em 0em;
   border-bottom: 1px dashed black;
@@ -160,6 +162,28 @@
   h3,
   h4 {
     text-decoration: underline;
+  }
+}
+
+.pause-settings {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.5em;
+  max-width: 40em;
+
+  .pause-preview {
+    width: 100%;
+    max-width: 28em;
+    height: 14em;
+    border: 1px solid black;
+    background-color: $light-gray;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 }
 
