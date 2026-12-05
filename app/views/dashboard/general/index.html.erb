@@ -4,11 +4,13 @@
     <div class="dashboard-title">
       <h2>Général</h2>
     </div>
+    <% pause_tab = params[:tab] == "pause" %>
     <div class="tabs">
-      <h3 class="colored" data-switch-tab-target="subTab" data-action="click->switch-tab#activate" data-tab-name="a-propos">À propos</h3>
+      <h3 class="<%= "colored" unless pause_tab %>" data-switch-tab-target="subTab" data-action="click->switch-tab#activate" data-tab-name="a-propos">À propos</h3>
       <h3 class="" data-switch-tab-target="subTab" data-action="click->switch-tab#activate" data-tab-name="images">Images</h3>
+      <h3 class="<%= "colored" if pause_tab %>" data-switch-tab-target="subTab" data-action="click->switch-tab#activate" data-tab-name="pause">Pause</h3>
     </div>
-    <div class="panel activate" data-switch-tab-target="panel" data-tab-name="a-propos">
+    <div class="panel <%= "activate" unless pause_tab %>" data-switch-tab-target="panel" data-tab-name="a-propos">
       <% @about_mes.where(about: true).each do |about_me| %>
         <h4>À propos :</h4>
         <div class="small-dash-container show">
@@ -126,6 +128,25 @@
               <button><%= link_to 'Modifier', edit_image_path(image) %></button>
             </div>
           </div>
+        <% end %>
+      </div>
+    </div>
+    <div class="panel <%= "activate" if pause_tab %>" data-switch-tab-target="panel" data-tab-name="pause">
+      <div class="pause-settings">
+        <h4>Pause du site</h4>
+        <p>Quand la pause est activée, les visiteurs voient cet écran à la place du site. La connexion et le dashboard restent accessibles.</p>
+        <% if @site_setting.background.attached? %>
+          <div class="pause-preview">
+            <%= cl_image_tag @site_setting.background.key %>
+          </div>
+        <% end %>
+        <%= simple_form_for @site_setting, url: dashboard_general_path, method: :patch do |f| %>
+          <%= f.input :paused, as: :boolean, label: "Mettre le site en pause" %>
+          <%= f.input :message, as: :text, label: "Message affiché", input_html: { rows: 5 } %>
+          <%= f.input :background, as: :file, label: "Image de fond" %>
+          <button>
+            <%= f.button :submit, "Enregistrer" %>
+          </button>
         <% end %>
       </div>
     </div>

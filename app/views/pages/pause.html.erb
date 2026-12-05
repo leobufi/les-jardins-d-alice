@@ -1,0 +1,6 @@
+<% background_url = @site_setting.background.attached? ? cl_image_path(@site_setting.background.key) : nil %>
+<%= tag.div class: "site-pause", style: (background_url.present? ? "background-image: url('#{background_url}')" : nil) do %>
+  <div class="site-pause-card">
+    <%= simple_format(@site_setting.message.presence || "Les Jardins d'Alice font une pause. À très bientôt.") %>
+  </div>
+<% end %>

@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
 
+  before_action :enforce_site_pause
   before_action :authenticate_user!, :current_cart, :initializer
 
   before_action :configure_permitted_parameters, if: :devise_controller?
@@ -27,6 +28,24 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  def enforce_site_pause
+    setting = SiteSetting.current
+    return unless setting.paused?
+    return if pause_exempt?
+
+    @site_setting = setting
+    render "pages/pause", layout: "pause", status: :service_unavailable
+  end
+
+  def pause_exempt?
+    return true if request.path == "/dashboard" || request.path.start_with?("/dashboard/")
+    return true if request.path.start_with?("/stripe-webhooks")
+    return true if user_signed_in? && current_user.admin?
+    return true if devise_controller? && controller_name != "registrations"
+
+    false
+  end
 
   def current_cart
 
